@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>האתר הסודי של ביל צופן</title>
+    <style>
+        body {
+            background-color: #0b0c10;
+            color: #66fcf1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            color: #f5b041;
+            font-size: 3rem;
+            text-shadow: 0px 0px 10px #f5b041;
+        }
+        .triangle {
+            width: 0;
+            height: 0;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 100px solid #f5b041;
+            margin: 20px auto;
+            position: relative;
+            cursor: pointer;
+        }
+        .eye {
+            width: 12px;
+            height: 12px;
+            background-color: #0b0c10;
+            border-radius: 50%;
+            position: absolute;
+            top: 45px;
+            left: -6px;
+        }
+        input[type="text"] {
+            padding: 10px;
+            font-size: 1.2rem;
+            border: 2px solid #66fcf1;
+            background-color: #1f2833;
+            color: #fff;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            background-color: #f5b041;
+            color: #0b0c10;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        #secret-message {
+            margin-top: 30px;
+            font-size: 1.5rem;
+            color: #ff4d4d;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>העין רואה הכל...</h1>
+    
+    <div class="triangle">
+        <div class="eye"></div>
+    </div>
+
+    <p>הזן את הצופן מהספר כדי לפתוח את השער:</p>
+    <input type="text" id="code-input" placeholder="הקש קוד כאן...">
+    <button onclick="checkCode()">פענח</button>
+
+    <div id="secret-message"></div>
+
+    <script>
+        function checkCode() {
+            var code = document.getElementById("code-input").value.toUpperCase().trim();
+            var messageBox = document.getElementById("secret-message");
+            
+            if (code === "TJECW") {
+                messageBox.innerHTML = "מצאת אותי! המציאות היא אשליה, היקום הוא הולוגרמה, תקנו זהב, ביי!";
+                messageBox.style.display = "block";
+            } else {
+                messageBox.innerHTML = "קוד שגוי! ביל צוחק עליך מהמימד האחר...";
+                messageBox.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
